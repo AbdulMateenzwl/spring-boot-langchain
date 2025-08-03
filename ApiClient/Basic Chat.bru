@@ -1,0 +1,22 @@
+meta {
+  name: Basic Chat
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{url}}/api/chat
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "id":1,
+    "question":"What is Tkinter?"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

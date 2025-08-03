@@ -1,8 +1,7 @@
 
 package com.langchainexample.config;
 
-import com.langchainexample.service.Assistant;
-import com.langchainexample.service.RAGAssistant;
+import com.langchainexample.service.*;
 import dev.langchain4j.data.segment.TextSegment;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.model.chat.ChatLanguageModel;
@@ -26,7 +25,7 @@ import static java.util.Arrays.asList;
 public class AiConfig {
 
     @Bean
-    public Assistant assistant(ChatLanguageModel chatLanguageModel) {
+    public Assistant assistant() {
         return AiServices.builder(Assistant.class)
                 .chatLanguageModel(chatLanguageModel())
                 .chatMemoryProvider(memoryId -> MessageWindowChatMemory.withMaxMessages(10))
@@ -77,5 +76,36 @@ public class AiConfig {
                 .build();
 
     }
+
+    @Bean
+    public RouterAgent routerAgent() {
+        return AiServices.builder(RouterAgent.class)
+                .chatLanguageModel(chatLanguageModel())
+                .chatMemory(dev.langchain4j.memory.chat.MessageWindowChatMemory.withMaxMessages(10))
+                .tools(medicalExpert(), legalExpert(), technicalExpert())
+                .build();
+    }
+
+    @Bean
+    public MedicalExpert medicalExpert() {
+        return AiServices.builder(MedicalExpert.class)
+                .chatLanguageModel(chatLanguageModel())
+                .build();
+    }
+
+    @Bean
+    public LegalExpert legalExpert() {
+        return AiServices.builder(LegalExpert.class)
+                .chatLanguageModel(chatLanguageModel())
+                .build();
+    }
+
+    @Bean
+    public TechnicalExpert technicalExpert() {
+        return AiServices.builder(TechnicalExpert.class)
+                .chatLanguageModel(chatLanguageModel())
+                .build();
+    }
+
 
 }

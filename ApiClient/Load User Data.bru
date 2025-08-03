@@ -1,0 +1,22 @@
+meta {
+  name: Load User Data
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{url}}/loader/single
+  body: none
+  auth: inherit
+}
+
+body:json {
+  {
+    "id":1,
+    "question":"who is Abdul Mateen?"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

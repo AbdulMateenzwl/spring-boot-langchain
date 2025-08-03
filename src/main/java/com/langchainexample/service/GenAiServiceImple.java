@@ -11,10 +11,12 @@ public class GenAiServiceImple implements GenerativeAiService {
 
     private final Assistant assistant;
     private final RAGAssistant ragAssistant;
+    private final RouterAgent routerAgent;
 
-    public GenAiServiceImple(Assistant assistant, RAGAssistant ragAssistant) {
+    public GenAiServiceImple(Assistant assistant, RAGAssistant ragAssistant, RouterAgent routerAgent) {
         this.assistant = assistant;
         this.ragAssistant = ragAssistant;
+        this.routerAgent = routerAgent;
     }
 
     @Override
@@ -31,6 +33,11 @@ public class GenAiServiceImple implements GenerativeAiService {
     public BookModel getBookModelFromText(String question) {
         List<String> genres = List.of("Fiction", "Mystery", "Fantasy", "Science Fiction", "Romance", "Non-Fiction", "Thriller", "Historical Fiction", "Young Adult", "Horror");
         return assistant.extractBookFromText(question, genres);
+    }
+
+    @Override
+    public String getResponseWithTools(ChatRequest request) {
+        return routerAgent.askToExpert(request.question());
     }
 
     // @Override

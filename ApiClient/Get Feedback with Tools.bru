@@ -1,0 +1,21 @@
+meta {
+  name: Get Feedback with Tools
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{url}}/api/chat/tools
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "question":"what should I do if my leg is broken?"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

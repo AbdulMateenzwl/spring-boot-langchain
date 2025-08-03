@@ -1,0 +1,26 @@
+meta {
+  name: Extended Chat
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{url}}/api/chat/extended
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "id":1,
+    "question":"who is Abdul Mateen?"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Before calling this request Load the user data from Load User Data Endpoint
+}

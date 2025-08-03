@@ -10,4 +10,6 @@ public interface GenerativeAiService {
     String getResponseExtended(ChatRequest request);
 
     BookModel getBookModelFromText(String question);
+
+    String getResponseWithTools(ChatRequest request);
 }

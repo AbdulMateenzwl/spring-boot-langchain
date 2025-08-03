@@ -4,6 +4,8 @@ import com.langchainexample.controller.dto.ChatRequest;
 import com.langchainexample.model.BookModel;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class GenAiServiceImple implements GenerativeAiService {
 
@@ -20,18 +22,20 @@ public class GenAiServiceImple implements GenerativeAiService {
 
     @Override
     public BookModel getBookModelFromText(String question) {
-        return assistant.extractBookFromText(question);
+        List<String> genres = List.of("Fiction", "Mystery", "Fantasy", "Science Fiction", "Romance", "Non-Fiction",
+                "Thriller", "Historical Fiction", "Young Adult", "Horror");
+        return assistant.extractBookFromText(question, genres);
     }
 
-//    @Override
-//    public String getResponse(ChatRequest request) {
-//        List<ChatMessage> messages = new ArrayList<>();
-//        messages.add(SystemMessage.systemMessage("Respond in French"));
-//        messages.add(UserMessage.userMessage(request.question()));
-//        OpenAiChatModel chatModel = OpenAiChatModel.builder()
-//                .apiKey("demo")
-//                .modelName("gpt-4o-mini")
-//                .build();
-//        return chatModel.generate(messages).content().text();
-//    }
+    // @Override
+    // public String getResponse(ChatRequest request) {
+    // List<ChatMessage> messages = new ArrayList<>();
+    // messages.add(SystemMessage.systemMessage("Respond in French"));
+    // messages.add(UserMessage.userMessage(request.question()));
+    // OpenAiChatModel chatModel = OpenAiChatModel.builder()
+    // .apiKey("demo")
+    // .modelName("gpt-4o-mini")
+    // .build();
+    // return chatModel.generate(messages).content().text();
+    // }
 }

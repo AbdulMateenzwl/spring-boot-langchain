@@ -6,6 +6,8 @@ import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
 import dev.langchain4j.service.V;
 
+import java.util.List;
+
 public interface Assistant {
 
     @SystemMessage("""
@@ -13,7 +15,6 @@ public interface Assistant {
             if you don't know the answer, say "I don't know".
             """)
     String chat(@MemoryId int memoryId, @UserMessage String userMessage);
-
 
     @SystemMessage("""
             Extract information about a book from the provided text and return it as a JSON object.
@@ -26,9 +27,11 @@ public interface Assistant {
               "dateOfPublication": "YYYY-MM-DD",
               "author": "author name"
             }
-            
+
             If any information is not available, use null for that field.
+            The genre should be selected from this list: {{genres}}.
+            If the book's genre is not in the list, choose the closest match or use null.
             Only return the JSON object, no additional text.
             """)
-    BookModel extractBookFromText(@V("text") String text);
+    BookModel extractBookFromText(@UserMessage @V("text") String text, @V("genres") List<String> genres);
 }

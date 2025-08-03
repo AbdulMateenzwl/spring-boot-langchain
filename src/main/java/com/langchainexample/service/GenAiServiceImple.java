@@ -1,0 +1,24 @@
+package com.langchainexample.service;
+
+import com.langchainexample.controller.dto.ChatRequest;
+import dev.langchain4j.data.message.ChatMessage;
+import dev.langchain4j.data.message.SystemMessage;
+import dev.langchain4j.data.message.UserMessage;
+import dev.langchain4j.model.openai.OpenAiChatModel;
+import dev.langchain4j.model.openai.OpenAiChatModelName;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
+public class GenAiServiceImple implements GenerativeAiService {
+    @Override
+    public String getResponse(ChatRequest request) {
+        OpenAiChatModel chatModel = OpenAiChatModel.builder()
+                .apiKey("demo")
+                .modelName("gpt-4o-mini")
+                .build();
+        return chatModel.generate(request.question());
+    }
+}

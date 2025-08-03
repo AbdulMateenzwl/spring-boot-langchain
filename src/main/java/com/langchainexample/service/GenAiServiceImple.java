@@ -15,10 +15,13 @@ import java.util.List;
 public class GenAiServiceImple implements GenerativeAiService {
     @Override
     public String getResponse(ChatRequest request) {
+        List<ChatMessage> messages = new ArrayList<>();
+        messages.add(SystemMessage.systemMessage("Respond in French"));
+        messages.add(UserMessage.userMessage(request.question()));
         OpenAiChatModel chatModel = OpenAiChatModel.builder()
                 .apiKey("demo")
                 .modelName("gpt-4o-mini")
                 .build();
-        return chatModel.generate(request.question());
+        return chatModel.generate(messages).content().text();
     }
 }

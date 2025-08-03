@@ -1,6 +1,7 @@
 package com.langchainexample.service;
 
 import com.langchainexample.controller.dto.ChatRequest;
+import com.langchainexample.model.BookModel;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -15,6 +16,11 @@ public class GenAiServiceImple implements GenerativeAiService {
     @Override
     public String getResponse(ChatRequest request) {
         return assistant.chat(request.id(), request.question());
+    }
+
+    @Override
+    public BookModel getBookModelFromText(String question) {
+        return assistant.extractBookFromText(question);
     }
 
 //    @Override

@@ -2,6 +2,7 @@ package com.langchainexample.controller;
 
 import com.langchainexample.controller.dto.ChatRequest;
 import com.langchainexample.controller.dto.ChatResponse;
+import com.langchainexample.model.BookModel;
 import com.langchainexample.service.GenerativeAiService;
 import dev.langchain4j.data.message.ChatMessage;
 import lombok.RequiredArgsConstructor;
@@ -23,4 +24,8 @@ public class GenerativeController {
         return new ChatResponse(response);
     }
 
+    @PostMapping("/book")
+    public BookModel getBookModelFromText(@RequestBody ChatRequest request) {
+        return generativeAiService.getBookModelFromText(request.question());
+    }
 }

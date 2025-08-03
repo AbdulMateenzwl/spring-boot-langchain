@@ -1,4 +1,4 @@
 package com.langchainexample.controller.dto;
 
-public record ChatRequest(String question) {
+public record ChatRequest(String question, Integer id) {
 }

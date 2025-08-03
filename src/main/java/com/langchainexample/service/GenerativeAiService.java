@@ -7,5 +7,7 @@ import com.langchainexample.model.BookModel;
 public interface GenerativeAiService {
     String getResponse(ChatRequest request);
 
+    String getResponseExtended(ChatRequest request);
+
     BookModel getBookModelFromText(String question);
 }

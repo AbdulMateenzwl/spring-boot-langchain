@@ -10,9 +10,11 @@ import java.util.List;
 public class GenAiServiceImple implements GenerativeAiService {
 
     private final Assistant assistant;
+    private final RAGAssistant ragAssistant;
 
-    public GenAiServiceImple(Assistant assistant) {
+    public GenAiServiceImple(Assistant assistant, RAGAssistant ragAssistant) {
         this.assistant = assistant;
+        this.ragAssistant = ragAssistant;
     }
 
     @Override
@@ -21,9 +23,13 @@ public class GenAiServiceImple implements GenerativeAiService {
     }
 
     @Override
+    public String getResponseExtended(ChatRequest request) {
+        return ragAssistant.chat(request.id(), request.question());
+    }
+
+    @Override
     public BookModel getBookModelFromText(String question) {
-        List<String> genres = List.of("Fiction", "Mystery", "Fantasy", "Science Fiction", "Romance", "Non-Fiction",
-                "Thriller", "Historical Fiction", "Young Adult", "Horror");
+        List<String> genres = List.of("Fiction", "Mystery", "Fantasy", "Science Fiction", "Romance", "Non-Fiction", "Thriller", "Historical Fiction", "Young Adult", "Horror");
         return assistant.extractBookFromText(question, genres);
     }
 

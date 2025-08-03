@@ -24,6 +24,12 @@ public class GenerativeController {
         return new ChatResponse(response);
     }
 
+    @PostMapping("/extended")
+    public ChatResponse getChatResponseExtended(@RequestBody ChatRequest request) {
+        String response = generativeAiService.getResponseExtended(request);
+        return new ChatResponse(response);
+    }
+
     @PostMapping("/book")
     public BookModel getBookModelFromText(@RequestBody ChatRequest request) {
         return generativeAiService.getBookModelFromText(request.question());
